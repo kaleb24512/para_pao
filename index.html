@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Árbol de Corazones</title>
+<style>
+body {
+    background-image: linear-gradient(to top, #fce4ec, #fff8f8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Contenedor para el texto de globo flotante */
+.balloon-text-container {
+    position: absolute;
+    top: 50px;
+    width: 300px;
+    height: 100px;
+    z-index: 2;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.balloon-letter {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 70px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #FFB3A1;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        inset 0 -10px 10px rgba(0,0,0,0.15),
+        inset 0 10px 10px rgba(255,255,255,0.7),
+        0 10px 20px rgba(0,0,0,0.2),
+        0 0 15px 5px rgba(255, 163, 179, 0.7);
+    border: 3px solid #E67A66;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    position: absolute;
+    animation: float-balloon 4s infinite ease-in-out, glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    0% { box-shadow: inset 0 -10px 10px rgba(0,0,0,0.15), inset 0 10px 10px rgba(255,255,255,0.7), 0 10px 20px rgba(0,0,0,0.2), 0 0 5px 2px rgba(255, 163, 179, 0.4); }
+    100% { box-shadow: inset 0 -10px 10px rgba(0,0,0,0.15), inset 0 10px 10px rgba(255,255,255,0.7), 0 10px 20px rgba(0,0,0,0.2), 0 0 15px 5px rgba(255, 163, 179, 0.7); }
+}
+
+.balloon-letter:nth-child(1) {
+    left: 0;
+    top: 30px;
+    animation-delay: 0s;
+}
+.balloon-letter:nth-child(2) {
+    left: 110px;
+    top: 0;
+    animation-delay: 1s;
+}
+.balloon-letter:nth-child(3) {
+    left: 220px;
+    top: 30px;
+    animation-delay: 2s;
+}
+
+@keyframes float-balloon {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-15px) translateX(5px); }
+}
+
+/* Nuevo estilo para el texto "Eres increible" */
+.animated-text {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #e67a66;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    border-right: .15em solid #e67a66;
+    animation: typing 3.5s steps(20, end) infinite, blink-caret .75s step-end infinite; /* Añadido 'infinite' para la repetición */
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #e67a66; }
+}
+
+
+/* Contenedor principal para el árbol */
+.tree-container {
+    position: relative;
+    width: 300px; 
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+#heart-tree {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 300px;
+    z-index: 1;
+}
+
+.tree-trunk {
+    width: 20px;
+    height: 130px;
+    background-color: #795548;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 0;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Estilo de los corazones pequeños del árbol */
+.heart {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    transform: rotate(-45deg);
+    border-radius: 2px;
+    opacity: 0;
+    animation: pop-in 0.5s forwards, floaty 3s infinite ease-in-out;
+}
+
+.heart.pulsing {
+    animation: pop-in 0.5s forwards, floaty 3s infinite ease-in-out, pulse-heart 2s infinite alternate;
+}
+
+.heart::before,
+.heart::after {
+    content:'';
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background-color: inherit;
+}
+.heart::before { top:-3px; left:0;}
+.heart::after { top:0; left:3px;}
+
+@keyframes pop-in {
+    from { transform: scale(0) rotate(-45deg); opacity: 0; }
+    to { transform: scale(1) rotate(-45deg); opacity: 1; }
+}
+
+@keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-45deg); }
+    50% { transform: translateY(-5px) rotate(-45deg); }
+}
+
+@keyframes pulse-heart {
+    0%, 100% { transform: scale(1) rotate(-45deg); opacity: 1; }
+    50% { transform: scale(1.3) rotate(-45deg); opacity: 0.8; }
+}
+
+/* Nuevos estilos para los corazones flotantes de fondo */
+.floating-heart {
+    position: absolute;
+    transform: rotate(-45deg);
+    border-radius: 5px;
+    animation: float-up var(--animation-duration) infinite ease-in-out, side-sway var(--sway-duration) infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+.floating-heart::before,
+.floating-heart::after {
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background-color: inherit;
+    width: var(--heart-size);
+    height: var(--heart-size);
+}
+.floating-heart::before { top: calc(var(--half-heart-size) * -1); left:0;}
+.floating-heart::after { top:0; left: var(--half-heart-size);}
+
+@keyframes float-up {
+    0% { transform: translateY(100vh) rotate(-45deg) scale(0); opacity: 0; }
+    20% { opacity: 0.8; transform: translateY(80vh) rotate(-45deg) scale(1); }
+    80% { opacity: 0.8; transform: translateY(20vh) rotate(-45deg) scale(1); }
+    100% { transform: translateY(-20vh) rotate(-45deg) scale(0); opacity: 0; }
+}
+
+@keyframes side-sway {
+    0%, 100% { transform: translateX(0) rotate(-45deg); }
+    50% { transform: translateX(20px) rotate(-45deg); }
+}
+
+/* Contador */
+.love-counter {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.2rem;
+    color: #444;
+}
+#timer { 
+    font-weight: bold; 
+    color:#d84315; 
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="balloon-text-container">
+    <div class="balloon-letter">P</div>
+    <div class="balloon-letter">A</div>
+    <div class="balloon-letter">O</div>
+</div>
+
+<div class="tree-container">
+    <div id="heart-tree"></div>
+    <div class="tree-trunk"></div>
+</div>
+
+<div class="love-counter">
+    <div id="love-message" class="animated-text">Eres increible</div>
+    <p>Mi amor por ti comenzó hace...</p>
+    <p id="timer"></p>
+</div>
+
+<script>
+const heartTree = document.getElementById('heart-tree');
+const treeColors = ['#ff7e7e','#ffb56b','#ffec82','#a0e4a0','#9ed2ef','#e3a0ff','#ff6b9a','#ff9f9a','#ffc15d'];
+const floatingHeartColors = ['rgba(255, 126, 126, 0.5)', 'rgba(255, 175, 191, 0.5)', 'rgba(255, 204, 204, 0.5)', 'rgba(255, 105, 180, 0.5)'];
+
+function generateHearts(){
+    const centerX = 150;
+    const centerY = 150;
+    const scaleX = 8.5;
+    const scaleY = 8.5;
+    const density = 2500;
+
+    for(let i=0; i<density; i++){
+        const t = Math.random() * Math.PI * 2;
+        const r = Math.random();
+        const x = 16 * Math.pow(Math.sin(t),3) * scaleX * r;
+        const y = -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)) * scaleY * r;
+
+        const heart = document.createElement('div');
+        heart.className='heart';
+        heart.style.left = `${centerX + x}px`;
+        heart.style.top = `${centerY + y}px`;
+        heart.style.backgroundColor = treeColors[Math.floor(Math.random()*treeColors.length)];
+        heart.style.animationDelay = `${Math.random()*2}s`;
+        
+        if (Math.random() < 0.1) {
+            heart.classList.add('pulsing');
+        }
+        heartTree.appendChild(heart);
+    }
+}
+document.addEventListener('DOMContentLoaded', generateHearts);
+
+// Función para generar corazones flotantes de fondo
+function generateFloatingHearts() {
+    const numHearts = 70;
+    for (let i = 0; i < numHearts; i++) {
+        const floatingHeart = document.createElement('div');
+        floatingHeart.className = 'floating-heart';
+        
+        const size = Math.random() * 15 + 10;
+        floatingHeart.style.width = `${size}px`;
+        floatingHeart.style.height = `${size}px`;
+        
+        floatingHeart.style.left = `${Math.random() * 100}vw`; 
+        floatingHeart.style.animationDuration = `${Math.random() * 8 + 10}s`;
+        floatingHeart.style.animationDelay = `${Math.random() * 10}s`;
+        
+        floatingHeart.style.setProperty('--sway-duration', `${Math.random() * 4 + 4}s`);
+        floatingHeart.style.backgroundColor = floatingHeartColors[Math.floor(Math.random()*floatingHeartColors.length)];
+
+        floatingHeart.style.setProperty('--heart-size', `${size}px`); 
+        floatingHeart.style.setProperty('--half-heart-size', `${size/2}px`);
+
+        document.body.appendChild(floatingHeart);
+    }
+}
+document.addEventListener('DOMContentLoaded', generateFloatingHearts);
+
+
+// Contador
+const startDate = new Date('2025-09-26T00:00:00');
+function updateTimer(){
+    const now = new Date();
+    const diff = now - startDate;
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const minutes = Math.floor((diff%(1000*60*60))/(1000*60));
+    const seconds = Math.floor((diff%(1000*60))/1000);
+    document.getElementById('timer').textContent=`${days} días ${hours} horas ${minutes} minutos ${seconds} segundos`;
+}
+setInterval(updateTimer,1000);
+updateTimer();
+</script>
+
+</body>
+</html>
